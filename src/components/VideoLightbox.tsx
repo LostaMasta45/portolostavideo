@@ -266,8 +266,8 @@ export function VideoLightbox({
                       compareMode === 'after'
                         ? 'pointer-events-none absolute h-0 w-0 opacity-0'
                         : isSplit
-                          ? 'w-1/2 max-h-[50vh] lg:max-h-[68vh]'
-                          : 'w-full max-h-[52vh] lg:max-h-[70vh]'
+                          ? 'w-1/2 max-h-[46vh] sm:max-h-[54vh] lg:max-h-[68vh]'
+                          : 'w-[62%] max-w-[280px] sm:w-full sm:max-w-[340px] max-h-[50vh] lg:max-h-[70vh]'
                     }`}
                   >
                     <video
@@ -277,10 +277,11 @@ export function VideoLightbox({
                       poster={video.beforePosterUrl}
                       loop
                       playsInline
+                      preload="auto"
                       onClick={togglePlay}
                       className="h-full w-full cursor-pointer object-cover"
                     />
-                    <span className="pointer-events-none absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-black/75 px-2.5 py-1 text-[10px] font-extrabold tracking-wider text-white/90 uppercase backdrop-blur-md">
+                    <span className="pointer-events-none absolute top-2 left-2 rounded-full border border-white/20 bg-black/75 px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-white/90 uppercase backdrop-blur-md sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:py-1 sm:text-[10px]">
                       BEFORE · RAW
                     </span>
                   </div>
@@ -292,8 +293,8 @@ export function VideoLightbox({
                     hasBeforeAfter && compareMode === 'before'
                       ? 'pointer-events-none absolute h-0 w-0 opacity-0'
                       : isSplit
-                        ? 'w-1/2 max-h-[50vh] border-[#E6BE6C]/50 shadow-[0_0_32px_rgba(230,190,108,0.16)] lg:max-h-[68vh]'
-                        : 'w-full max-h-[52vh] border-white/12 lg:max-h-[70vh]'
+                        ? 'w-1/2 max-h-[46vh] sm:max-h-[54vh] border-[#E6BE6C]/50 shadow-[0_0_32px_rgba(230,190,108,0.16)] lg:max-h-[68vh]'
+                        : 'w-[62%] max-w-[280px] sm:w-full sm:max-w-[340px] max-h-[50vh] border-white/12 lg:max-h-[70vh]'
                   }`}
                 >
                   <video
@@ -303,15 +304,29 @@ export function VideoLightbox({
                     poster={video.posterUrl}
                     loop
                     playsInline
+                    preload="auto"
                     onClick={togglePlay}
                     onTimeUpdate={handleTimeUpdate}
                     onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
                     className="h-full w-full cursor-pointer object-cover"
                   />
                   {hasBeforeAfter && (
-                    <span className="pointer-events-none absolute top-2.5 left-2.5 rounded-full bg-[#E6BE6C] px-2.5 py-1 text-[10px] font-extrabold tracking-wider text-[#090B10] uppercase shadow-md">
+                    <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-[#E6BE6C] px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-[#090B10] uppercase shadow-md sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:py-1 sm:text-[10px]">
                       AFTER · 60FPS
                     </span>
+                  )}
+                  {isMuted && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleMute();
+                      }}
+                      className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-bold text-[#E6BE6C] backdrop-blur-md hover:bg-black"
+                    >
+                      <VolumeX className="h-3 w-3" />
+                      Nyalakan Suara
+                    </button>
                   )}
                 </div>
               </div>

@@ -69,9 +69,9 @@ type RawCatalogEntry = {
   origin?: 'original' | 'applied';
 };
 
-// Global Cloudflare R2 APAC CDN (unlimited bandwidth Rp 0)
+// Custom Domain Cloudflare R2 APAC CDN (anti-blokir ISP Indonesia + unlimited bandwidth Rp 0)
 export const MEDIA_BASE_URL = (
-  import.meta.env.VITE_MEDIA_BASE_URL ?? 'https://pub-1fd3783def7d41018f37790c652e823c.r2.dev'
+  import.meta.env.VITE_MEDIA_BASE_URL ?? 'https://media.lostamasta.web.id'
 ).replace(/\/$/, '');
 const withMediaBase = (url?: string) => (url ? `${MEDIA_BASE_URL}${url}` : undefined);
 
