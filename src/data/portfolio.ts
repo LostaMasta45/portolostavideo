@@ -69,8 +69,10 @@ type RawCatalogEntry = {
   origin?: 'original' | 'applied';
 };
 
-// Opsional: isi URL CDN (mis. Cloudflare R2) jika suatu saat media dipisah dari Netlify
-export const MEDIA_BASE_URL = (import.meta.env.VITE_MEDIA_BASE_URL ?? '').replace(/\/$/, '');
+// Global Cloudflare R2 APAC CDN (unlimited bandwidth Rp 0)
+export const MEDIA_BASE_URL = (
+  import.meta.env.VITE_MEDIA_BASE_URL ?? 'https://pub-1fd3783def7d41018f37790c652e823c.r2.dev'
+).replace(/\/$/, '');
 const withMediaBase = (url?: string) => (url ? `${MEDIA_BASE_URL}${url}` : undefined);
 
 const typedCatalog = rawCatalog as RawCatalogEntry[];
