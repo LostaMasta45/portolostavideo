@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight, Play, Volume2 } from 'lucide-react';
 import {
   MARQUEE_STYLES,
@@ -16,12 +15,26 @@ interface HeroSectionProps {
 export function HeroSection({ onSelectVideo }: HeroSectionProps) {
   const [enableHeroVideo, setEnableHeroVideo] = useState(false);
 
-  // Poster-first LCP: defer ultra-light hero video loops until after initial paint & idle
+  // PageSpeed 100 LCP: render crisp WebP posters first, start lightweight Hero loops on first user interaction or after idle
   useEffect(() => {
     const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
     if (conn?.saveData) return;
-    const timer = window.setTimeout(() => setEnableHeroVideo(true), 700);
-    return () => window.clearTimeout(timer);
+    let activated = false;
+    const activate = () => {
+      if (activated) return;
+      activated = true;
+      setEnableHeroVideo(true);
+    };
+    const timer = window.setTimeout(activate, 2800);
+    window.addEventListener('pointermove', activate, { once: true, passive: true });
+    window.addEventListener('touchstart', activate, { once: true, passive: true });
+    window.addEventListener('scroll', activate, { once: true, passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pointermove', activate);
+      window.removeEventListener('touchstart', activate);
+      window.removeEventListener('scroll', activate);
+    };
   }, []);
 
   const featuredVideos = PORTFOLIO_VIDEOS.filter((v) => v.featuredOrder)
@@ -42,61 +55,38 @@ export function HeroSection({ onSelectVideo }: HeroSectionProps) {
       />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Clean Modern Personal Intro */}
+        {/* Clean Modern Personal Intro (Zero CLS above the fold) */}
         <div className="mx-auto max-w-4xl text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="surface-pill mb-6 inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-xs font-semibold text-[var(--text-secondary)]"
-          >
+          <div className="surface-pill mb-6 inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-xs font-semibold text-[var(--text-secondary)]">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
             <span>{SITE_CONFIG.availabilityBadge}</span>
-          </motion.div>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.04 }}
+          <p
             style={{ color: 'var(--accent)' }}
             className="text-sm font-bold tracking-[0.18em] uppercase sm:text-base"
           >
             Hi, I&apos;m {SITE_CONFIG.creatorName}
-          </motion.p>
+          </p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="mt-3 text-balance text-4xl font-extrabold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl lg:text-[68px] lg:leading-[1.06]"
-          >
+          <h1 className="mt-3 text-balance text-4xl font-extrabold tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl lg:text-[68px] lg:leading-[1.06]">
             Kamu butuh editor yang bikin video{' '}
             <span style={{ color: 'var(--accent)' }}>susah di-skip?</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.14 }}
-            className="mx-auto mt-6 max-w-2xl text-pretty text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base md:text-lg"
-          >
+          <p className="mx-auto mt-6 max-w-2xl text-pretty text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base md:text-lg">
             Kirim footage mentah atau naskahmu. Aku bantu olah jadi video vertikal 60fps — dari{' '}
             <strong className="font-semibold text-[var(--text-primary)]">Talking-Head Before/After</strong>,{' '}
             <strong className="font-semibold text-[var(--text-primary)]">Motion Sederhana</strong>,{' '}
             <strong className="font-semibold text-[var(--text-primary)]">Animasi &amp; Stickman</strong>, sampai{' '}
             <strong className="font-semibold text-[var(--text-primary)]">Video Brand &amp; 3D</strong>. Semua yang ada di bawah ini karya asli yang sudah aku edit.
-          </motion.p>
+          </p>
 
           {/* Primary & Secondary CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.2 }}
-            className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
-          >
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
             <a
               href="#showreel"
               style={{
@@ -118,17 +108,12 @@ export function HeroSection({ onSelectVideo }: HeroSectionProps) {
               Chat Pribadi via WA
               <ArrowUpRight className="h-4 w-4 text-[var(--accent)]" />
             </a>
-          </motion.div>
+          </div>
         </div>
 
         {/* Interactive 3D Tilted 3-Phone Showreel Stage */}
         {featuredVideos.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.26 }}
-            className="relative mx-auto mt-12 max-w-4xl sm:mt-16"
-          >
+          <div className="relative mx-auto mt-12 max-w-4xl sm:mt-16">
             <div className="flex items-center justify-center gap-3 sm:gap-5 md:gap-7">
               {featuredVideos.map((video, idx) => {
                 const isCenter = idx === 1;
@@ -209,7 +194,7 @@ export function HeroSection({ onSelectVideo }: HeroSectionProps) {
               <Volume2 className="h-3.5 w-3.5 text-[var(--accent)]" />
               Klik salah satu video di atas buat dengerin audio &amp; lihat perbandingan Before/After-nya
             </p>
-          </motion.div>
+          </div>
         )}
 
         {/* Concrete Numbers Strip */}

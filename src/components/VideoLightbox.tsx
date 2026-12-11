@@ -224,9 +224,9 @@ export function VideoLightbox({
                 isSplit ? 'lg:w-[62%]' : 'lg:w-[48%]'
               }`}
             >
-              {/* Mode Switcher Bar for Talking-Head Before/After */}
+              {/* Mode Switcher Bar for Talking-Head Before/After (clear of mobile X button) */}
               {hasBeforeAfter && (
-                <div className="mb-3 flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] p-1">
+                <div className="mt-8 mb-3 flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] p-1 sm:mt-0">
                   {(
                     [
                       { id: 'split', label: 'Split Before / After' },
@@ -253,21 +253,21 @@ export function VideoLightbox({
                 </div>
               )}
 
-              {/* Video Frame(s) — Always mount both when hasBeforeAfter so switching is 0ms instant & synced! */}
+              {/* Video Frame(s) — 100% Full Uncropped 9:16 (object-contain, never clipped on mobile or desktop!) */}
               <div
-                className={`relative flex w-full items-center justify-center gap-2.5 sm:gap-4 ${
-                  isSplit ? 'max-w-[640px]' : 'max-w-[340px]'
+                className={`relative flex w-full items-center justify-center gap-2 sm:gap-4 ${
+                  isSplit ? 'max-w-[660px]' : 'max-w-[360px]'
                 }`}
               >
                 {/* BEFORE (RAW) Video Pane */}
                 {hasBeforeAfter && (
                   <div
-                    className={`relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/15 bg-[#050609] shadow-2xl ${
+                    className={`relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl ${
                       compareMode === 'after'
                         ? 'pointer-events-none absolute h-0 w-0 opacity-0'
                         : isSplit
-                          ? 'w-1/2 max-h-[46vh] sm:max-h-[54vh] lg:max-h-[68vh]'
-                          : 'w-[62%] max-w-[280px] sm:w-full sm:max-w-[340px] max-h-[50vh] lg:max-h-[70vh]'
+                          ? 'w-[48%] max-w-[290px]'
+                          : 'w-[68%] max-w-[310px] sm:w-full sm:max-w-[340px]'
                     }`}
                   >
                     <video
@@ -279,7 +279,7 @@ export function VideoLightbox({
                       playsInline
                       preload="auto"
                       onClick={togglePlay}
-                      className="h-full w-full cursor-pointer object-cover"
+                      className="h-full w-full cursor-pointer object-contain bg-black"
                     />
                     <span className="pointer-events-none absolute top-2 left-2 rounded-full border border-white/20 bg-black/75 px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-white/90 uppercase backdrop-blur-md sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:py-1 sm:text-[10px]">
                       BEFORE · RAW
@@ -289,12 +289,12 @@ export function VideoLightbox({
 
                 {/* AFTER (60FPS EDIT) Video Pane */}
                 <div
-                  className={`relative aspect-[9/16] overflow-hidden rounded-2xl border bg-[#050609] shadow-2xl ${
+                  className={`relative aspect-[9/16] overflow-hidden rounded-2xl border bg-black shadow-2xl ${
                     hasBeforeAfter && compareMode === 'before'
                       ? 'pointer-events-none absolute h-0 w-0 opacity-0'
                       : isSplit
-                        ? 'w-1/2 max-h-[46vh] sm:max-h-[54vh] border-[#E6BE6C]/50 shadow-[0_0_32px_rgba(230,190,108,0.16)] lg:max-h-[68vh]'
-                        : 'w-[62%] max-w-[280px] sm:w-full sm:max-w-[340px] max-h-[50vh] border-white/12 lg:max-h-[70vh]'
+                        ? 'w-[48%] max-w-[290px] border-[#E6BE6C]/55 shadow-[0_0_32px_rgba(230,190,108,0.16)]'
+                        : 'w-[68%] max-w-[310px] border-white/12 sm:w-full sm:max-w-[340px]'
                   }`}
                 >
                   <video
@@ -308,7 +308,7 @@ export function VideoLightbox({
                     onClick={togglePlay}
                     onTimeUpdate={handleTimeUpdate}
                     onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-                    className="h-full w-full cursor-pointer object-cover"
+                    className="h-full w-full cursor-pointer object-contain bg-black"
                   />
                   {hasBeforeAfter && (
                     <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-[#E6BE6C] px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-[#090B10] uppercase shadow-md sm:top-2.5 sm:left-2.5 sm:px-2.5 sm:py-1 sm:text-[10px]">
@@ -322,7 +322,7 @@ export function VideoLightbox({
                         e.stopPropagation();
                         toggleMute();
                       }}
-                      className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-bold text-[#E6BE6C] backdrop-blur-md hover:bg-black"
+                      className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-black/80 px-2.5 py-1 text-[10px] font-bold text-[#E6BE6C] backdrop-blur-md hover:bg-black"
                     >
                       <VolumeX className="h-3 w-3" />
                       Nyalakan Suara

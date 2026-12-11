@@ -34,8 +34,8 @@ html.dark {
   --border-subtle: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.18);
   --text-primary: #F5F5F7;
-  --text-secondary: rgba(245, 245, 247, 0.66);
-  --text-muted: rgba(245, 245, 247, 0.46);
+  --text-secondary: rgba(245, 245, 247, 0.74);
+  --text-muted: rgba(245, 245, 247, 0.60);
   --accent: #E6BE6C;
   --accent-soft: rgba(230, 190, 108, 0.12);
   --accent-border: rgba(230, 190, 108, 0.42);
